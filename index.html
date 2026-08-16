@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Chain Logistics Tracker - Admin Dashboard</title>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS File Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CSS State Selectors -->
+    <input type="checkbox" id="login-toggle" class="state-toggle">
+    <input type="checkbox" id="theme-toggle" class="state-toggle">
+    <input type="checkbox" id="mobile-menu-toggle" class="state-toggle">
+
+    <!-- Row-Specific Modal Toggles -->
+    <input type="checkbox" id="modal-toggle-1" class="state-toggle">
+    <input type="checkbox" id="modal-toggle-2" class="state-toggle">
+    <input type="checkbox" id="modal-toggle-3" class="state-toggle">
+
+    <!-- Navigation View Selectors -->
+    <input type="radio" id="nav-dashboard" name="nav" checked class="state-toggle">
+    <input type="radio" id="nav-shipments" name="nav" class="state-toggle">
+    <input type="radio" id="nav-alerts" name="nav" class="state-toggle">
+    <input type="radio" id="nav-settings" name="nav" class="state-toggle">
+
+    <!-- ==========================================
+         SECTION 1: GLASSMORPHISM LOGIN SCREEN
+    =========================================== -->
+    <section class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-boxes-packing login-logo"></i>
+                <h2>PharmaLog Admin Portal</h2>
+                <p>Cold Chain IoT Monitoring System</p>
+            </div>
+            <form class="login-form" onsubmit="return false;">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" value="admin@pharmalog.com" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" value="••••••••" placeholder="Password" required>
+                </div>
+                <label for="login-toggle" class="btn-login">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+                </label>
+            </form>
+            <div class="login-footer">
+                <p><i class="fa-solid fa-shield-halved"></i> Secured & Encrypted Telemetry System</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: MAIN DASHBOARD APPLICATION
+    =========================================== -->
+    <div class="app-wrapper">
+
+        <!-- Mobile Header Bar -->
+        <div class="mobile-header">
+            <label for="mobile-menu-toggle" class="hamburger-btn">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <h3>PharmaLog</h3>
+            <label for="login-toggle" class="mobile-logout">
+                <i class="fa-solid fa-power-off"></i>
+            </label>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <span>PharmaLog</span>
+            </div>
+            <nav class="sidebar-menu">
+                <label for="nav-dashboard" class="nav-item btn-dashboard">
+                    <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+                </label>
+                <label for="nav-shipments" class="nav-item btn-shipments">
+                    <i class="fa-solid fa-truck-moving"></i> <span>Shipments</span>
+                </label>
+                <label for="nav-alerts" class="nav-item btn-alerts">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span>Alerts Feed</span>
+                </label>
+                <label for="nav-settings" class="nav-item btn-settings">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </label>
+            </nav>
+            <div class="sidebar-footer">
+                <label for="login-toggle" class="btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Action Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 class="page-title">Cold Chain Telemetry Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <!-- Pure CSS Theme Toggle -->
+                    <label for="theme-toggle" class="theme-switch" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-sun icon-sun"></i>
+                        <i class="fa-solid fa-moon icon-moon"></i>
+                        <span class="switch-ball"></span>
+                    </label>
+
+                    <div class="user-badge">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>System Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= VIEW 1: DASHBOARD ================= -->
+            <section class="page-view view-dashboard">
+                <!-- KPI Statistics -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-info">
+                            <h3>Active Shipments</h3>
+                            <p class="kpi-number">24</p>
+                        </div>
+                        <i class="fa-solid fa-truck-fast kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card success">
+                        <div class="kpi-info">
+                            <h3>Safe Temp Range</h3>
+                            <p class="kpi-number">20</p>
+                        </div>
+                        <i class="fa-solid fa-temperature-arrow-down kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card danger">
+                        <div class="kpi-info">
+                            <h3>Critical Breach</h3>
+                            <p class="kpi-number">4</p>
+                        </div>
+                        <i class="fa-solid fa-temperature-arrow-up kpi-icon"></i>
+                    </div>
+                    <div class="kpi-card warning">
+                        <div class="kpi-info">
+                            <h3>Fleet Battery Level</h3>
+                            <p class="kpi-number">92%</p>
+                        </div>
+                        <i class="fa-solid fa-battery-three-quarters kpi-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Main Layout Grid -->
+                <div class="dashboard-grid">
+                    
+                    <!-- Google Maps Tracking -->
+                    <div class="grid-card map-card">
+                        <h2><i class="fa-solid fa-map-location-dot"></i> Live Spatial Tracking Map</h2>
+                        <div class="map-wrapper">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.902442430138!2d90.3910801!3d23.7508581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b888ad33288d%3A0x8601242371901c5f!2sDhaka!5e0!3m2!1sen!2sbd" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Pure CSS Telemetry Chart -->
+                    <div class="grid-card chart-card">
+                        <h2><i class="fa-solid fa-chart-simple"></i> Real-time Temp History (°C)</h2>
+                        <div class="css-chart-container">
+                            <div class="chart-y-axis">
+                                <span>10°C</span>
+                                <span>5°C</span>
+                                <span>0°C</span>
+                            </div>
+                            <div class="css-chart">
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="--height: 42%;" data-val="4.2°C"></div>
+                                    <span class="bar-label">08:00</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="--height: 45%;" data-val="4.5°C"></div>
+                                    <span class="bar-label">09:00</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar danger-bar" style="--height: 92%;" data-val="9.2°C"></div>
+                                    <span class="bar-label">10:00</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="--height: 38%;" data-val="3.8°C"></div>
+                                    <span class="bar-label">11:00</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="--height: 50%;" data-val="5.0°C"></div>
+                                    <span class="bar-label">12:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sensor Status Meters -->
+                    <div class="grid-card sensor-card">
+                        <h2><i class="fa-solid fa-microchip"></i> Active Sensor Diagnostics</h2>
+                        <div class="sensor-group">
+                            <div class="sensor-item">
+                                <div class="sensor-label">
+                                    <span><i class="fa-solid fa-wifi"></i> GPS Link Quality</span>
+                                    <span>98%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width: 98%;"></div></div>
+                            </div>
+                            <div class="sensor-item">
+                                <div class="sensor-label">
+                                    <span><i class="fa-solid fa-droplet"></i> Cargo Humidity (RH)</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill warning-fill" style="width: 45%;"></div></div>
+                            </div>
+                            <div class="sensor-item">
+                                <div class="sensor-label">
+                                    <span><i class="fa-solid fa-battery-full"></i> Vehicle Backup Battery</span>
+                                    <span>88%</span>
+                                </div>
+                                <div class="progress-bar"><div class="progress-fill" style="width: 88%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Alerts -->
+                    <div class="grid-card alerts-card">
+                        <h2><i class="fa-solid fa-triangle-exclamation"></i> Critical Breaches Feed</h2>
+                        <div class="alerts-feed">
+                            <div class="alert-box critical">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <div>
+                                    <strong>TR-102: Temperature Limit Breached!</strong>
+                                    <p>Current: 9.2°C (Safe Max Range: 8.0°C)</p>
+                                </div>
+                            </div>
+                            <div class="alert-box critical">
+                                <i class="fa-solid fa-door-open"></i>
+                                <div>
+                                    <strong>TR-105: Door Sensor Triggered</strong>
+                                    <p>Container door open for > 5 mins</p>
+                                </div>
+                            </div>
+                            <div class="alert-box normal">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <div>
+                                    <strong>TR-101: Ping Telemetry OK</strong>
+                                    <p>Temperature steady at 4.2°C</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table with Matching Modals -->
+                    <div class="grid-card table-card">
+                        <h2><i class="fa-solid fa-table-list"></i> Active Cold Chain Shipments</h2>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Shipment ID</th>
+                                        <th>Cargo Type</th>
+                                        <th>Vehicle</th>
+                                        <th>Current Temp</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#SH-9081</td>
+                                        <td>COVID-19 Vaccines</td>
+                                        <td>TR-101</td>
+                                        <td>4.2°C</td>
+                                        <td><span class="badge safe">Safe</span></td>
+                                        <td><label for="modal-toggle-1" class="btn-action">Details</label></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#SH-9082</td>
+                                        <td>Insulin Injectables</td>
+                                        <td>TR-102</td>
+                                        <td class="text-danger">9.2°C</td>
+                                        <td><span class="badge critical">Critical Breach</span></td>
+                                        <td><label for="modal-toggle-2" class="btn-action">Details</label></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#SH-9083</td>
+                                        <td>Blood Plasma Units</td>
+                                        <td>TR-103</td>
+                                        <td>3.8°C</td>
+                                        <td><span class="badge safe">Safe</span></td>
+                                        <td><label for="modal-toggle-3" class="btn-action">Details</label></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ================= VIEW 2: SHIPMENTS ================= -->
+            <section class="page-view view-shipments">
+                <div class="grid-card">
+                    <h2><i class="fa-solid fa-truck-moving"></i> Fleet & Shipment Logs</h2>
+                    <p class="section-desc">Historical data records for all registered cold chain routes and active transports.</p>
+                    
+                    <div class="table-responsive mt-20">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Shipment ID</th>
+                                    <th>Cargo Payload</th>
+                                    <th>Vehicle / Container</th>
+                                    <th>Route</th>
+                                    <th>Temp Status</th>
+                                    <th>ETA / Timestamp</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#SH-9081</td>
+                                    <td>COVID-19 Vaccines</td>
+                                    <td>TR-101 (ThermoKing)</td>
+                                    <td>Dhaka &rarr; Gazipur</td>
+                                    <td class="text-success">4.2°C</td>
+                                    <td>Today, 14:30</td>
+                                    <td><span class="badge safe">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9082</td>
+                                    <td>Insulin Injectables</td>
+                                    <td>TR-102 (Reefer Van)</td>
+                                    <td>Dhaka &rarr; Chittagong</td>
+                                    <td class="text-danger">9.2°C</td>
+                                    <td>Today, 16:00</td>
+                                    <td><span class="badge critical">Breached</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9083</td>
+                                    <td>Blood Plasma Units</td>
+                                    <td>TR-103 (Cold Van)</td>
+                                    <td>Sylhet &rarr; Dhaka</td>
+                                    <td class="text-success">3.8°C</td>
+                                    <td>Today, 18:15</td>
+                                    <td><span class="badge safe">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9084</td>
+                                    <td>Meningococcal Vaccines</td>
+                                    <td>TR-104 (ThermoKing)</td>
+                                    <td>Khulna &rarr; Rajshahi</td>
+                                    <td class="text-success">5.1°C</td>
+                                    <td>Tomorrow, 09:00</td>
+                                    <td><span class="badge safe">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9085</td>
+                                    <td>Organ Preservation Units</td>
+                                    <td>TR-105 (Express Reefer)</td>
+                                    <td>Barisal &rarr; Dhaka</td>
+                                    <td class="text-danger">10.5°C</td>
+                                    <td>Today, 12:00</td>
+                                    <td><span class="badge critical">Breached</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9086</td>
+                                    <td>Therapeutic Antibiotics</td>
+                                    <td>TR-106 (Cold Truck)</td>
+                                    <td>Dhaka &rarr; Comilla</td>
+                                    <td class="text-success">2.9°C</td>
+                                    <td>Completed</td>
+                                    <td><span class="badge safe">Delivered</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#SH-9087</td>
+                                    <td>Pediatric Serums</td>
+                                    <td>TR-107 (ThermoKing)</td>
+                                    <td>Mymensingh &rarr; Dhaka</td>
+                                    <td class="text-success">4.0°C</td>
+                                    <td>Completed</td>
+                                    <td><span class="badge safe">Delivered</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 3: ALERTS FEED ================= -->
+            <section class="page-view view-alerts">
+                <div class="grid-card">
+                    <h2><i class="fa-solid fa-bell"></i> System Telemetry Logs & Alerts</h2>
+                    <p class="section-desc">Complete audit log of door open triggers, thermal breaches, and system pings.</p>
+
+                    <div class="alerts-feed mt-20">
+                        <div class="alert-box critical">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <strong>TR-105: Critical Thermal Breach</strong>
+                                <p>Recorded 10.5°C inside cargo chamber. Upper safety bound: 8.0°C. Location: Highway N8.</p>
+                                <span class="alert-time">10 mins ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-box critical">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div>
+                                <strong>TR-102: Temperature Limit Exceeded</strong>
+                                <p>Current reading 9.2°C (Limit: 8.0°C). Refrigerator compressor efficiency dropped by 14%.</p>
+                                <span class="alert-time">25 mins ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-box warning-box">
+                            <i class="fa-solid fa-door-open"></i>
+                            <div>
+                                <strong>TR-102: Cargo Door Open Warning</strong>
+                                <p>Rear container door sensor detected open state for > 5 minutes continuously.</p>
+                                <span class="alert-time">40 mins ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-box warning-box">
+                            <i class="fa-solid fa-battery-quarter"></i>
+                            <div>
+                                <strong>TR-104: Low Backup Battery Warning</strong>
+                                <p>Telemetry unit backup battery depleted below 20%. Secondary power source active.</p>
+                                <span class="alert-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-box normal">
+                            <i class="fa-solid fa-wifi"></i>
+                            <div>
+                                <strong>TR-103: Signal Reconnected</strong>
+                                <p>GPS and cellular telemetry connection restored. High-priority ping sync complete.</p>
+                                <span class="alert-time">3 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-box normal">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong>TR-101: System Status Normal</strong>
+                                <p>Cargo temperature stabilized at 4.2°C. Humidity intact at 45% RH.</p>
+                                <span class="alert-time">4 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 4: SETTINGS ================= -->
+            <section class="page-view view-settings">
+                <div class="grid-card">
+                    <h2><i class="fa-solid fa-sliders"></i> System Configuration & Settings</h2>
+                    <p class="section-desc">Set cold chain safety parameters, notification thresholds, and IoT telemetry frequencies.</p>
+
+                    <div class="settings-grid mt-20">
+                        <!-- Thermal Range Thresholds -->
+                        <div class="settings-group">
+                            <h3><i class="fa-solid fa-temperature-low"></i> Temperature Safety Bounds</h3>
+                            <div class="form-item">
+                                <label>Minimum Allowed Temperature (°C)</label>
+                                <input type="number" class="form-control" value="2.0" step="0.1">
+                            </div>
+                            <div class="form-item">
+                                <label>Maximum Allowed Temperature (°C)</label>
+                                <input type="number" class="form-control" value="8.0" step="0.1">
+                            </div>
+                            <div class="form-item">
+                                <label>Breach Alarm Trigger Delay (Minutes)</label>
+                                <input type="number" class="form-control" value="3" min="1" max="15">
+                            </div>
+                        </div>
+
+                        <!-- Notification Preferences -->
+                        <div class="settings-group">
+                            <h3><i class="fa-solid fa-bell"></i> Alert & Dispatch Alerts</h3>
+                            <div class="form-toggle-item">
+                                <div>
+                                    <strong>SMS Dispatch Warnings</strong>
+                                    <p>Send instant SMS to registered drivers when thermal breach occurs.</p>
+                                </div>
+                                <label class="custom-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-toggle-item">
+                                <div>
+                                    <strong>Email Incident Summary</strong>
+                                    <p>Send daily aggregated telemetry logs to admin email.</p>
+                                </div>
+                                <label class="custom-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-toggle-item">
+                                <div>
+                                    <strong>Door Sensor Timeout Alarm</strong>
+                                    <p>Trigger audible alarm if container doors stay unsealed for > 3 minutes.</p>
+                                </div>
+                                <label class="custom-switch">
+                                    <input type="checkbox">
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Telemetry IoT Preferences -->
+                        <div class="settings-group span-2">
+                            <h3><i class="fa-solid fa-server"></i> IoT Telemetry & Ping Intervals</h3>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label>GPS Update Interval (Seconds)</label>
+                                    <input type="number" class="form-control" value="30">
+                                </div>
+                                <div class="form-item">
+                                    <label>Temperature Sensor Sampling Rate</label>
+                                    <select class="form-control">
+                                        <option selected>Every 10 Seconds</option>
+                                        <option>Every 30 Seconds</option>
+                                        <option>Every 60 Seconds</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label>Server API Telemetry Endpoint</label>
+                                    <input type="text" class="form-control" value="https://api.pharmalog.com/v1/telemetry">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions mt-20">
+                        <button type="button" class="btn-save"><i class="fa-solid fa-floppy-disk"></i> Save System Configuration</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Developer Footer -->
+            <footer class="app-footer">
+                <p>Cold Chain IoT Telemetry System &bull; Developed by Md. Nur Hossain Rhedoy</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         SECTION 3: ROW-SPECIFIC MODAL POPUPS
+    =========================================== -->
+    <!-- Modal 1 -->
+    <div class="modal modal-1">
+        <div class="modal-box">
+            <label for="modal-toggle-1" class="modal-close">&times;</label>
+            <h2><i class="fa-solid fa-circle-info"></i> Shipment #SH-9081 Details</h2>
+            <div class="modal-body">
+                <div class="info-row"><strong>Cargo:</strong> COVID-19 Vaccines</div>
+                <div class="info-row"><strong>Vehicle:</strong> TR-101 (ThermoKing Unit)</div>
+                <div class="info-row"><strong>Current Temp:</strong> <span class="text-success">4.2°C (Optimal)</span></div>
+                <div class="info-row"><strong>Target Range:</strong> +2.0°C to +8.0°C</div>
+                <div class="info-row"><strong>Route:</strong> Dhaka Central Depot &rarr; Gazipur Hospital</div>
+                <div class="info-row"><strong>Driver Contact:</strong> Rafiq Islam (+880 1800-111222)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal modal-2">
+        <div class="modal-box">
+            <label for="modal-toggle-2" class="modal-close">&times;</label>
+            <h2><i class="fa-solid fa-triangle-exclamation text-danger"></i> Shipment #SH-9082 Details</h2>
+            <div class="modal-body">
+                <div class="info-row"><strong>Cargo:</strong> Insulin Injectables</div>
+                <div class="info-row"><strong>Vehicle:</strong> TR-102 (Refrigerated Van)</div>
+                <div class="info-row"><strong>Current Temp:</strong> <span class="text-danger">9.2°C (TEMPERATURE BREACHED)</span></div>
+                <div class="info-row"><strong>Target Range:</strong> +2.0°C to +8.0°C</div>
+                <div class="info-row"><strong>Route:</strong> Dhaka Central Depot &rarr; Chittagong Depot</div>
+                <div class="info-row"><strong>Driver Contact:</strong> Rahat Khan (+880 1700-000000)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal modal-3">
+        <div class="modal-box">
+            <label for="modal-toggle-3" class="modal-close">&times;</label>
+            <h2><i class="fa-solid fa-circle-info"></i> Shipment #SH-9083 Details</h2>
+            <div class="modal-body">
+                <div class="info-row"><strong>Cargo:</strong> Blood Plasma Units</div>
+                <div class="info-row"><strong>Vehicle:</strong> TR-103 (Cold Truck)</div>
+                <div class="info-row"><strong>Current Temp:</strong> <span class="text-success">3.8°C (Optimal)</span></div>
+                <div class="info-row"><strong>Target Range:</strong> +2.0°C to +6.0°C</div>
+                <div class="info-row"><strong>Route:</strong> Sylhet Regional Depot &rarr; Dhaka Medical</div>
+                <div class="info-row"><strong>Driver Contact:</strong> Karim Ahmed (+880 1900-333444)</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
